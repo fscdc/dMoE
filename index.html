@@ -1,11 +1,17 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 
 <head>
   <meta charset="utf-8">
-  <meta name="description" content="dMoE: dLLMs with Learnable Block Experts">
-  <meta name="keywords" content="Diffusion Language Models, Mixture of Experts, dLLMs, LLaDA">
+  <meta name="description" content="dMoE (NeurIPS 2026): block-level expert routing for MoE diffusion LLMs. It cuts uniquely activated experts from 69.5 to 16.6 while retaining 99.55% of the original performance, with 74.36%-76.78% lower memory usage and 1.36x-2.04x end-to-end speedup.">
+  <meta name="keywords" content="Diffusion Language Models, Mixture of Experts, dLLMs, LLaDA, dMoE, NeurIPS 2026">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="dMoE: dLLMs with Learnable Block Experts (NeurIPS 2026)">
+  <meta property="og:description" content="Block-level expert routing for MoE diffusion LLMs: 69.5 to 16.6 unique experts, 99.55% of the original performance, 1.36x-2.04x end-to-end speedup.">
+  <meta property="og:url" content="https://fscdc.github.io/dMoE/">
+  <meta property="og:image" content="https://fscdc.github.io/dMoE/figure/teaser.png">
+  <meta name="twitter:card" content="summary_large_image">
   <title>[NeurIPS 2026] dMoE: dLLMs with Learnable Block Experts</title>
   <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro" rel="stylesheet">
 
@@ -90,7 +96,7 @@
               <div class="publication-links">
                 <!-- PDF Link. -->
                 <span class="link-block">
-                  <a href="todo"
+                  <a href="https://arxiv.org/pdf/2605.30876"
                     class="external-link button is-normal is-rounded is-dark">
                     <span class="icon">
                       <i class="fas fa-file-pdf"></i>
@@ -98,12 +104,33 @@
                     <span>PDF</span>
                   </a>
                 </span>
+                <!-- arXiv Link. -->
                 <span class="link-block">
-                  <a href="todo" class="external-link button is-normal is-rounded is-dark">
+                  <a href="https://arxiv.org/abs/2605.30876" class="external-link button is-normal is-rounded is-dark">
                     <span class="icon">
                       <i class="ai ai-arxiv"></i>
                     </span>
                     <span>ArXiv</span>
+                  </a>
+                </span>
+                <!-- NeurIPS Link. -->
+                <span class="link-block">
+                  <a href="https://neurips.cc/virtual/2026/poster/153054"
+                    class="external-link button is-normal is-rounded is-dark">
+                    <span class="icon">
+                      <i class="fas fa-chalkboard"></i>
+                    </span>
+                    <span>NeurIPS</span>
+                  </a>
+                </span>
+                <!-- Slides Link. -->
+                <span class="link-block">
+                  <a href="https://neurips.cc/media/neurips-2026/Slides/153054_qs45BLZ.pdf"
+                    class="external-link button is-normal is-rounded is-dark">
+                    <span class="icon">
+                      <i class="fas fa-file-powerpoint"></i>
+                    </span>
+                    <span>Slides</span>
                   </a>
                 </span>
                 <!-- Code Link. -->
@@ -139,14 +166,47 @@
     <div class="container is-max-desktop">
       <div class="hero-body">
         <div align='center'>
-          <a><img src="./figure/overview.png" style="max-width: 100%;"></a>
+          <img src="./figure/teaser.png" alt="Token-level expert routing in LLaDA2.0-mini versus block-level expert routing in dMoE" style="max-width: 100%;">
         </div>
         <div class="content has-text-justified" style="margin-top: 1rem;">
-          Overview of dMoE. We introduce block-level Mixture-of-Experts routing into diffusion large language models (dLLMs), enabling the model to adaptively select computation paths during diffusion-based generation. Built on top of LLaDA-2.0-mini, dMoE achieves an improved efficiency-accuracy trade-off without architectural changes to the base model.
+          Comparison between the original LLaDA2.0-mini and our proposed dMoE. Unlike the original token-level expert routing in MoE dLLMs, dMoE replaces token-level routing with block-level routing, substantially reducing the unique expert count while preserving performance.
         </div>
       </div>
     </div>
   </section>
+
+
+  <section class="section key-numbers">
+    <div class="container is-max-desktop">
+      <div class="columns is-multiline is-centered has-text-centered">
+        <div class="column is-one-quarter-desktop is-half-tablet">
+          <div class="stat-tile">
+            <p class="stat-value">69.5 &rarr; 16.6</p>
+            <p class="stat-label">uniquely activated experts per layer, on average</p>
+          </div>
+        </div>
+        <div class="column is-one-quarter-desktop is-half-tablet">
+          <div class="stat-tile">
+            <p class="stat-value">99.55%</p>
+            <p class="stat-label">of the original performance retained</p>
+          </div>
+        </div>
+        <div class="column is-one-quarter-desktop is-half-tablet">
+          <div class="stat-tile">
+            <p class="stat-value">74.36%&ndash;76.78%</p>
+            <p class="stat-label">lower memory usage</p>
+          </div>
+        </div>
+        <div class="column is-one-quarter-desktop is-half-tablet">
+          <div class="stat-tile">
+            <p class="stat-value">1.36&times;&ndash;2.04&times;</p>
+            <p class="stat-label">end-to-end latency speedup</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
 
   <section class="section">
     <div class="container is-max-desktop">
@@ -155,7 +215,7 @@
         <div class="column is-four-fifths">
           <h2 class="title is-3">Abstract</h2>
           <div class="content has-text-justified">
-            Diffusion Large Language Models (dLLMs) have recently emerged as a promising alternative to autoregressive models, offering competitive performance while naturally supporting parallel decoding. However, as dLLMs are increasingly integrated with Mixture-of-Experts (MoE) architectures to scale model capacity, a fundamental mismatch arises between block parallel decoding and token-level expert selection. Specifically, each dLLM forward pass processes multiple tokens with bidirectional dependencies, whereas conventional MoE layers route each token independently. This mismatch substantially increases the number of uniquely activated experts, making inference increasingly memory-bound. To address this, we propose dMoE, a simple yet effective block-level MoE framework. The central idea of dMoE is to aggregate token-level expert distributions within each block into a unified block-level expert distribution, which is then used to guide expert routing in a more coherent manner. In this way, dMoE substantially reduces the number of uniquely activated experts during inference without sacrificing performance, thereby mitigating the memory-bound bottleneck. Extensive experiments across a variety of benchmarks demonstrate the effectiveness of dMoE. On average, dMoE reduces the number of uniquely activated experts from 69.5 to 14.6 while retaining 99.11% of the original performance. Meanwhile, it reduces memory usage by 76.64% to 79.84% and achieves 1.14&times; to 1.66&times; end-to-end latency speedup.
+            Diffusion Large Language Models (dLLMs) have recently emerged as a promising alternative to autoregressive models, offering competitive performance while naturally supporting parallel decoding. However, as dLLMs are increasingly integrated with Mixture-of-Experts (MoE) architectures to scale model capacity, a fundamental mismatch arises between block parallel decoding and token-level expert selection. Specifically, each dLLM forward pass processes multiple tokens with bidirectional dependencies, whereas conventional MoE layers route each token independently. This mismatch substantially increases the number of uniquely activated experts, making inference increasingly memory-bound. To address this, we propose dMoE, a simple yet effective block-level MoE framework. The central idea of dMoE is to aggregate token-level expert distributions within each block into a unified block-level expert distribution, which is then used to guide block expert routing in a coherent manner. In this way, dMoE substantially reduces the number of uniquely activated experts during inference without sacrificing performance, thereby mitigating the memory-bound bottleneck. Extensive experiments across a variety of benchmarks demonstrate the effectiveness of dMoE. On average, dMoE reduces the number of uniquely activated experts from 69.5 to 16.6 while retaining 99.55% of the original performance. Meanwhile, it reduces memory usage by 74.36% to 76.78% and achieves 1.36&times; to 2.04&times; end-to-end latency speedup.
           </div>
         </div>
       </div>
@@ -163,7 +223,21 @@
   </section>
 
 
-  
+  <section class="section">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered has-text-centered">
+        <div class="column is-four-fifths">
+          <h2 class="title is-3">Method</h2>
+          <figure>
+            <img src="./figure/method.png" alt="Overview of dMoE: block-level expert score aggregation, top-p coreset selection and coreset-restricted routing" style="max-width: 100%;">
+          </figure>
+          <div class="content has-text-justified" style="margin-top: 1rem;">
+            Overview of dMoE. For each noisy block, we aggregate token-level router scores into block-level expert scores and apply a top-p criterion to select an adaptive expert coreset. The final token-level routing is then restricted to this coreset. Training follows a self-distillation paradigm using CSE loss, and inference uses the same forward process.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 
 
   <section class="section">
@@ -184,14 +258,110 @@
   <section class="section">
     <div class="container is-max-desktop">
       <div class="columns is-centered has-text-centered">
-        <div class="column is-four-fifths">
+        <div class="column is-full">
           <h2 class="title is-3">Main Results</h2>
           <div class="content has-text-justified">
-            dMoE retains competitive performance across reasoning and general benchmarks (GSM8K, MATH500, MMLU, ARC-C) while substantially reducing the number of uniquely activated experts.
+            dMoE retains competitive performance across benchmarks (MATH500, GSM8K, ARC-C, MMLU) while substantially reducing the number of uniquely activated experts. Expert count denotes the average number of unique activated experts per layer. For MMLU, we use the math part for evaluation. Since the official DES code is not publicly available, we implement DES for comparison; <sup>*</sup> indicates that the corresponding threshold in DES is adjusted to achieve a higher compression ratio.
           </div>
-          <figure>
-            <img src="./figure/result-1.png" style="max-width: 100%;">
+          <div class="table-container">
+            <table class="table is-narrow is-fullwidth results-table">
+              <thead>
+                <tr>
+                  <th rowspan="2" class="method-col">Method</th>
+                  <th colspan="2">MATH500</th>
+                  <th colspan="2">GSM8K</th>
+                  <th colspan="2">ARC-C</th>
+                  <th colspan="2">MMLU</th>
+                </tr>
+                <tr class="subhead">
+                  <th>Expert Count</th><th>Accuracy</th>
+                  <th>Expert Count</th><th>Accuracy</th>
+                  <th>Expert Count</th><th>Accuracy</th>
+                  <th>Expert Count</th><th>Accuracy</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="method-col">LLaDA2.0-mini</td>
+                  <td>70.0</td><td>72.0%</td>
+                  <td>71.5</td><td>90.8%</td>
+                  <td>65.9</td><td>84.4%</td>
+                  <td>70.6</td><td>88.6%</td>
+                </tr>
+                <tr class="group-row"><td colspan="9">Baselines</td></tr>
+                <tr>
+                  <td class="method-col">+ Fine-Tuning</td>
+                  <td>79.1</td><td>72.2%</td>
+                  <td>79.7</td><td>91.0%</td>
+                  <td>70.7</td><td>87.0%</td>
+                  <td>78.9</td><td>89.2%</td>
+                </tr>
+                <tr>
+                  <td class="method-col">Top-4</td>
+                  <td>43.5</td><td>52.6%</td>
+                  <td>44.3</td><td>72.4%</td>
+                  <td>42.2</td><td>74.0%</td>
+                  <td>43.8</td><td>61.5%</td>
+                </tr>
+                <tr>
+                  <td class="method-col">DES-S</td>
+                  <td>41.0</td><td>70.8%</td>
+                  <td>41.9</td><td>90.7%</td>
+                  <td>39.9</td><td>83.3%</td>
+                  <td>41.4</td><td>87.1%</td>
+                </tr>
+                <tr>
+                  <td class="method-col">DES-V</td>
+                  <td>36.9</td><td>71.8%</td>
+                  <td>37.0</td><td>90.5%</td>
+                  <td>36.8</td><td>82.3%</td>
+                  <td>37.0</td><td>85.6%</td>
+                </tr>
+                <tr>
+                  <td class="method-col">DES-S<sup>*</sup></td>
+                  <td>12.9</td><td>53.8%</td>
+                  <td>13.2</td><td>74.0%</td>
+                  <td>13.0</td><td>62.9%</td>
+                  <td>13.0</td><td>70.7%</td>
+                </tr>
+                <tr>
+                  <td class="method-col">DES-V<sup>*</sup></td>
+                  <td>13.0</td><td>53.0%</td>
+                  <td>12.9</td><td>73.5%</td>
+                  <td>13.0</td><td>49.1%</td>
+                  <td>13.0</td><td>72.6%</td>
+                </tr>
+                <tr>
+                  <td class="method-col">TEAM</td>
+                  <td>43.6</td><td>71.2%</td>
+                  <td>44.8</td><td>90.1%</td>
+                  <td>38.4</td><td>85.0%</td>
+                  <td>43.8</td><td>87.4%</td>
+                </tr>
+                <tr class="group-row"><td colspan="9">dMoE</td></tr>
+                <tr class="ours-row">
+                  <td class="method-col">ours (<i>p</i><sup>train</sup> = <i>p</i><sup>test</sup> = 0.6)</td>
+                  <td>16.3</td><td>71.2%</td>
+                  <td>16.6</td><td>88.6%</td>
+                  <td>16.9</td><td>87.1%</td>
+                  <td>16.5</td><td>87.4%</td>
+                </tr>
+                <tr class="ours-row">
+                  <td class="method-col">ours (<i>p</i><sup>train</sup> = <i>p</i><sup>test</sup> = 0.5)</td>
+                  <td>13.7</td><td>69.8%</td>
+                  <td>13.8</td><td>87.1%</td>
+                  <td>13.9</td><td>84.7%</td>
+                  <td>13.6</td><td>86.7%</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <figure style="margin-top: 2rem;">
+            <img src="./figure/tradeoff.png" alt="Accuracy versus unique expert count for dMoE and DES-V on GSM8K, MATH500 and ARC-C" style="max-width: 100%;">
           </figure>
+          <div class="content has-text-justified" style="margin-top: 1rem;">
+            Comparison of the performance-efficiency trade-off between our method and baselines. We report the results of GSM8K (a), MATH500 (b), and ARC-C (c).
+          </div>
         </div>
       </div>
     </div>
@@ -200,14 +370,81 @@
   <section class="section">
     <div class="container is-max-desktop">
       <div class="columns is-centered has-text-centered">
-        <div class="column is-four-fifths">
+        <div class="column is-full">
           <h2 class="title is-3">Efficiency Improvement</h2>
           <div class="content has-text-justified">
-            dMoE reduces memory usage by 76.64%–79.84% and achieves 1.14&times;–1.66&times; end-to-end latency speedup compared to the full-expert baseline.
+            dMoE achieves the lowest memory usage, yielding a 74.36% to 76.78% reduction compared with the original model and a 54.08% to 60.38% reduction compared with the baselines. Across four benchmarks, it achieves 1.36&times; to 2.04&times; end-to-end latency speedup, with the gain mainly coming from the reduction in MoE latency.
           </div>
-          <figure>
-            <img src="./figure/result-2.png" style="max-width: 100%;">
-          </figure>
+          <div class="columns is-centered is-vcentered">
+            <div class="column is-half">
+              <figure>
+                <img src="./figure/memory.png" alt="Memory footprint of uniquely activated MoE parameters for the original model, DES-S, DES-V and dMoE on four benchmarks" style="max-width: 100%;">
+                <figcaption class="is-size-6">(a) Memory comparison</figcaption>
+              </figure>
+            </div>
+            <div class="column is-half">
+              <figure>
+                <img src="./figure/latency.png" alt="End-to-end latency and MoE latency for the original model and dMoE on four benchmarks" style="max-width: 100%;">
+                <figcaption class="is-size-6">(b) Latency speedup</figcaption>
+              </figure>
+            </div>
+          </div>
+          <div class="content has-text-justified">
+            (a) We report the average memory footprint of uniquely activated MoE parameters across all layers for both the baselines and dMoE. (b) We present the average end-to-end latency and MoE latency for the original model and dMoE.
+          </div>
+
+          <div class="content has-text-justified" style="margin-top: 2rem;">
+            Latency comparison with DES on LLaDA2.0-mini. We report the average end-to-end latency (ms) and the speedup over the original model. All methods are compared at comparable accuracy.
+          </div>
+          <div class="table-container">
+            <table class="table is-narrow is-fullwidth results-table">
+              <thead>
+                <tr>
+                  <th rowspan="2" class="method-col">Method</th>
+                  <th colspan="2">MATH500</th>
+                  <th colspan="2">GSM8K</th>
+                  <th colspan="2">ARC-C</th>
+                  <th colspan="2">MMLU</th>
+                </tr>
+                <tr class="subhead">
+                  <th>Latency (ms)</th><th>Speedup</th>
+                  <th>Latency (ms)</th><th>Speedup</th>
+                  <th>Latency (ms)</th><th>Speedup</th>
+                  <th>Latency (ms)</th><th>Speedup</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="method-col">LLaDA2.0-mini</td>
+                  <td>572.4</td><td>1.00&times;</td>
+                  <td>265.1</td><td>1.00&times;</td>
+                  <td>368.7</td><td>1.00&times;</td>
+                  <td>411.4</td><td>1.00&times;</td>
+                </tr>
+                <tr>
+                  <td class="method-col">DES-S</td>
+                  <td>394.2</td><td>1.45&times;</td>
+                  <td>161.4</td><td>1.64&times;</td>
+                  <td>300.4</td><td>1.22&times;</td>
+                  <td>312.8</td><td>1.32&times;</td>
+                </tr>
+                <tr>
+                  <td class="method-col">DES-V</td>
+                  <td>381.6</td><td>1.50&times;</td>
+                  <td>187.3</td><td>1.42&times;</td>
+                  <td>290.5</td><td>1.27&times;</td>
+                  <td>300.5</td><td>1.37&times;</td>
+                </tr>
+                <tr class="ours-row">
+                  <td class="method-col">ours</td>
+                  <td>355.1</td><td>1.61&times;</td>
+                  <td>129.7</td><td>2.04&times;</td>
+                  <td>271.8</td><td>1.36&times;</td>
+                  <td>260.4</td><td>1.58&times;</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
         </div>
       </div>
     </div>
